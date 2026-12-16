@@ -1,0 +1,6 @@
+@baseUrl = http://localhost:8080
+@authorUrl = {{baseUrl}}/api/authors
+
+### Get all posts
+GET {{authorUrl}}
+Accept: application/json

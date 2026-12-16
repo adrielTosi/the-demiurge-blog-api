@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:8080
+@postsUrl = {{baseUrl}}/api/posts
+
+### Get all posts
+GET {{postsUrl}}
+Accept: application/json
+
+
+### Get post by ID
+GET {{postsUrl}}/1
+Accept: application/json
+
+
+### Search posts by keyword
+GET {{postsUrl}}?keyword=mercury
+Accept: application/json
+
+
+### Search with no matching results
+GET {{postsUrl}}?keyword=unknown
+Accept: application/json
+
+
+### Get non-existent post (expect 404)
+GET {{postsUrl}}/99
+Accept: application/json
+
+
+### Get post with invalid ID (expect 400)
+GET {{postsUrl}}/abc
+Accept: application/json
+
+
+### Get post count
+GET {{postsUrl}}/count
+Accept: application/json
