@@ -2,43 +2,13 @@ package com.thedemiurgejournal.blog.post;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository
-public class PostRepository {
-  private List<Post> posts;
+public interface PostRepository extends JpaRepository<Post, UUID> {
 
-  private PostRepository() {
-    this.posts = List.of(
-        new Post(
-            1L,
-            "Planetary Talismans",
-            "An introduction to planetary magick."),
-        new Post(
-            2L,
-            "The Symbolism of Mercury",
-            "An exploration of Mercury's symbolism."),
-        new Post(
-            3L,
-            "Hermetic Philosophy",
-            "An introduction to Hermetic principles."));
-  }
+  List<Post> findByTitleContainingIgnoreCase(String keyword);
 
-  public List<Post> findAll() {
-    return this.posts;
-  }
-
-  public Number findAllCount() {
-    return this.posts.size();
-  }
-
-  public List<Post> findByKeyword(String keyword) {
-    String lowercaseKeyword = keyword.toLowerCase();
-    return this.posts.stream().filter(post -> post.title().toLowerCase().contains(lowercaseKeyword)).toList();
-  }
-
-  public Optional<Post> findById(Long id) {
-    return this.posts.stream().filter(post -> post.id().equals(id)).findFirst();
-  }
+  List<Post> findByTitle(String title);
 }

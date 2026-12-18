@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demiurge_blog
+    username: demiurge
+    password: local_dev_password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  address: 127.0.0.1

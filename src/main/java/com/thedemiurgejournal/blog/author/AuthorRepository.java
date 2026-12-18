@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 public class AuthorRepository {
   private List<Author> authors;
 
-  private AuthorRepository() {
+  public AuthorRepository() {
     this.authors = List.of(
         new Author(1L, "Adriel", "adrielstosi@gmail.com", "ADMIN"),
         new Author(2L, "Avgar", "avgar@gmail.com", "WRITER"),

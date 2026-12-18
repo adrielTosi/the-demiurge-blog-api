@@ -1,5 +1,6 @@
 @baseUrl = http://localhost:8080
 @postsUrl = {{baseUrl}}/api/posts
+@postId = d925c7a0-1313-44c9-8c82-570a0f242655
 
 ### Get all posts
 GET {{postsUrl}}
@@ -7,22 +8,17 @@ Accept: application/json
 
 
 ### Get post by ID
-GET {{postsUrl}}/1
+GET {{postsUrl}}/{{postId}}
 Accept: application/json
 
 
 ### Search posts by keyword
-GET {{postsUrl}}?keyword=mercury
+GET {{postsUrl}}?keyword=saturn
 Accept: application/json
 
 
 ### Search with no matching results
 GET {{postsUrl}}?keyword=unknown
-Accept: application/json
-
-
-### Get non-existent post (expect 404)
-GET {{postsUrl}}/99
 Accept: application/json
 
 
@@ -34,3 +30,52 @@ Accept: application/json
 ### Get post count
 GET {{postsUrl}}/count
 Accept: application/json
+
+### Non-existent post
+GET {{postsUrl}}/00000000-0000-0000-0000-000000000000
+
+GET {{postsUrl}}/posts
+
+### Create a post
+POST {{postsUrl}}
+Content-Type: application/json
+
+{
+    "title": "The Symbolism of Saturn 2",
+    "content": "An exploration of planetary symbolism. 2"
+}
+
+### Create post with blank title
+POST {{postsUrl}}
+Content-Type: application/json
+
+{
+    "title": "   ",
+    "content": "Article content."
+}
+
+
+### Create post without content
+POST {{postsUrl}}
+Content-Type: application/json
+
+{
+    "title": "Planetary Magick"
+}
+
+
+### Retrieve all posts
+GET {{postsUrl}}
+Accept: application/json
+
+### Update a post
+PUT {{postsUrl}}/{{postId}}
+Content-Type: application/json
+
+{
+    "title": "The Symbolism of Mercury — Revised 2",
+    "content": "The updated article content."
+}
+
+### Delete a post
+delete {{postsUrl}}/{{postId}}
